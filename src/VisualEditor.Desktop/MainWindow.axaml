@@ -1,0 +1,51 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:design="clr-namespace:VisualEditor.DesignSurface.Controls;assembly=VisualEditor.DesignSurface"
+        xmlns:gallery="clr-namespace:VisualEditor.TemplateGallery.Models;assembly=VisualEditor.TemplateGallery"
+        xmlns:responsive="clr-namespace:VisualEditor.ResponsiveLayout.Models;assembly=VisualEditor.ResponsiveLayout"
+        mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="720"
+        x:Class="VisualEditor.Desktop.MainWindow"
+        Title="VisualEditor">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Left" Width="240" Margin="8" Spacing="8">
+            <TextBlock Text="Templates" FontWeight="Bold" />
+            <ListBox x:Name="TemplateList"
+                     Height="200"
+                     SelectionMode="Single">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="gallery:TemplateDescriptor">
+                        <TextBlock Text="{Binding Name}" />
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBlock Text="Devices" FontWeight="Bold" />
+            <ComboBox x:Name="DeviceCombo">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="responsive:DeviceProfile">
+                        <TextBlock Text="{Binding Name}" />
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <Button x:Name="SnapshotButton" Content="Capture Snapshot" Margin="0,12,0,0" />
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Right" Width="260" Margin="8" Spacing="8">
+            <TextBlock Text="Suggestions" FontWeight="Bold" />
+            <ListBox x:Name="SuggestionList" Height="200">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="responsive:LayoutSuggestion">
+                        <TextBlock Text="{Binding Description}" />
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom" Height="160" Margin="8" Spacing="8">
+            <TextBlock Text="Timeline" FontWeight="Bold" />
+            <Slider x:Name="TimelineSlider" Minimum="0" Maximum="5" />
+        </StackPanel>
+        <design:DesignSurfaceControl x:Name="DesignSurface"
+                                     Margin="8"
+                                     Background="#1b1f2f" />
+    </DockPanel>
+</Window>

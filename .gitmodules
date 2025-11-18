@@ -1,0 +1,6 @@
+[submodule "extern/Avalonia"]
+	path = extern/Avalonia
+	url = https://github.com/wieslawsoltes/Avalonia.git
+[submodule "extern/XamlX"]
+	path = extern/XamlX
+	url = https://github.com/AvaloniaUI/XamlX

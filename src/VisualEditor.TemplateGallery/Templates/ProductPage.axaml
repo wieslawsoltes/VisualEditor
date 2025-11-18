@@ -1,0 +1,14 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid ColumnDefinitions="2*,3*" Margin="24">
+        <Border Background="#F2F2F2" Margin="0,0,24,0" Padding="16">
+            <TextBlock Text="Image Gallery" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
+        <StackPanel Spacing="12">
+            <TextBlock Text="Product Title" FontSize="28" FontWeight="Bold" />
+            <TextBlock Text="$199" FontSize="24" Foreground="#4CAF50" />
+            <TextBlock Text="Description" TextWrapping="Wrap" />
+            <Button Content="Add to cart" HorizontalAlignment="Left" Padding="16,8" Background="#4CAF50" Foreground="White" />
+        </StackPanel>
+    </Grid>
+</UserControl>

@@ -1,0 +1,123 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pr:
+  branches:
+    include:
+      - main
+
+variables:
+  DOTNET_VERSION: '8.0.x'
+
+stages:
+  - stage: BuildAndTest
+    displayName: Build & Test (Matrix)
+    jobs:
+      - job: Linux
+        pool:
+          vmImage: 'ubuntu-latest'
+        steps:
+          - checkout: self
+            submodules: recursive
+          - task: UseDotNet@2
+            inputs:
+              packageType: 'sdk'
+              version: '$(DOTNET_VERSION)'
+          - script: dotnet --info
+            displayName: .NET Info
+          - script: |
+              set -euo pipefail
+              file=$(ls *.sln 2>/dev/null | head -n 1 || true)
+              if [[ -n "$file" ]]; then
+                echo "Found solution $file"
+                echo "##vso[task.setvariable variable=SolutionPath]$file"
+              else
+                echo "No solution files detected."
+                echo "##vso[task.setvariable variable=SolutionPath]"
+              fi
+            displayName: Detect solution
+          - script: dotnet restore "$(SolutionPath)"
+            condition: and(succeeded(), ne(variables.SolutionPath, ''))
+            displayName: Restore
+          - script: dotnet build "$(SolutionPath)" --configuration Release --no-restore
+            condition: and(succeeded(), ne(variables.SolutionPath, ''))
+            displayName: Build
+          - script: dotnet test "$(SolutionPath)" --configuration Release --no-build --verbosity normal
+            condition: and(succeeded(), ne(variables.SolutionPath, ''))
+            displayName: Test
+          - script: echo "No solution present; skipping build/test."
+            condition: and(succeeded(), eq(variables.SolutionPath, ''))
+            displayName: Skip notice
+
+      - job: Windows
+        pool:
+          vmImage: 'windows-latest'
+        steps:
+          - checkout: self
+            submodules: recursive
+          - task: UseDotNet@2
+            inputs:
+              packageType: 'sdk'
+              version: '$(DOTNET_VERSION)'
+          - powershell: dotnet --info
+            displayName: .NET Info
+          - powershell: |
+              $solution = Get-ChildItem -Filter *.sln -Name | Select-Object -First 1
+              if ($solution) {
+                Write-Host "Found solution $solution"
+                Write-Host "##vso[task.setvariable variable=SolutionPath]$solution"
+              } else {
+                Write-Host "No solution files detected."
+                Write-Host "##vso[task.setvariable variable=SolutionPath]"
+              }
+            displayName: Detect solution
+          - powershell: dotnet restore "$(SolutionPath)"
+            condition: and(succeeded(), ne(variables.SolutionPath, ''))
+            displayName: Restore
+          - powershell: dotnet build "$(SolutionPath)" --configuration Release --no-restore
+            condition: and(succeeded(), ne(variables.SolutionPath, ''))
+            displayName: Build
+          - powershell: dotnet test "$(SolutionPath)" --configuration Release --no-build --verbosity normal
+            condition: and(succeeded(), ne(variables.SolutionPath, ''))
+            displayName: Test
+          - powershell: Write-Host "No solution present; skipping build/test."
+            condition: and(succeeded(), eq(variables.SolutionPath, ''))
+            displayName: Skip notice
+
+      - job: MacOS
+        pool:
+          vmImage: 'macos-latest'
+        steps:
+          - checkout: self
+            submodules: recursive
+          - task: UseDotNet@2
+            inputs:
+              packageType: 'sdk'
+              version: '$(DOTNET_VERSION)'
+          - script: dotnet --info
+            displayName: .NET Info
+          - script: |
+              set -euo pipefail
+              file=$(ls *.sln 2>/dev/null | head -n 1 || true)
+              if [[ -n "$file" ]]; then
+                echo "Found solution $file"
+                echo "##vso[task.setvariable variable=SolutionPath]$file"
+              else
+                echo "No solution files detected."
+                echo "##vso[task.setvariable variable=SolutionPath]"
+              fi
+            displayName: Detect solution
+          - script: dotnet restore "$(SolutionPath)"
+            condition: and(succeeded(), ne(variables.SolutionPath, ''))
+            displayName: Restore
+          - script: dotnet build "$(SolutionPath)" --configuration Release --no-restore
+            condition: and(succeeded(), ne(variables.SolutionPath, ''))
+            displayName: Build
+          - script: dotnet test "$(SolutionPath)" --configuration Release --no-build --verbosity normal
+            condition: and(succeeded(), ne(variables.SolutionPath, ''))
+            displayName: Test
+          - script: echo "No solution present; skipping build/test."
+            condition: and(succeeded(), eq(variables.SolutionPath, ''))
+            displayName: Skip notice

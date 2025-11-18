@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        dotnet: ['8.0.x']
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ matrix.dotnet }}
+
+      - name: .NET Info
+        run: dotnet --info
+
+      - name: Detect solution
+        id: sln
+        shell: bash
+        run: |
+          set -euo pipefail
+          file=$(ls *.sln 2>/dev/null | head -n 1 || true)
+          if [[ -n "$file" ]]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            echo "solution=$file" >> "$GITHUB_OUTPUT"
+            echo "Detected solution: $file"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            echo "No solution files detected; build/test steps will be skipped."
+          fi
+
+      - name: Restore
+        if: steps.sln.outputs.found == 'true'
+        run: dotnet restore "${{ steps.sln.outputs.solution }}"
+
+      - name: Build
+        if: steps.sln.outputs.found == 'true'
+        run: dotnet build "${{ steps.sln.outputs.solution }}" --configuration Release --no-restore
+
+      - name: Test
+        if: steps.sln.outputs.found == 'true'
+        run: dotnet test "${{ steps.sln.outputs.solution }}" --configuration Release --no-build --verbosity normal
+
+      - name: Skip notice
+        if: steps.sln.outputs.found != 'true'
+        run: echo "No .sln present yet; CI infrastructure verified."

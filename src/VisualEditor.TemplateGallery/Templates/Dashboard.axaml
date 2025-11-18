@@ -1,0 +1,25 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid RowDefinitions="Auto,*" ColumnDefinitions="200,*">
+        <Border Grid.Row="0" ColumnSpan="2" Background="#2B2B52" Padding="16">
+            <TextBlock Text="Dashboard" Foreground="White" FontSize="24" />
+        </Border>
+        <StackPanel Grid.Row="1" Background="#1E1E30" Padding="12">
+            <TextBlock Text="Sidebar" Foreground="White" />
+        </StackPanel>
+        <UniformGrid Grid.Row="1" Grid.Column="1" Columns="2" Rows="2" Margin="12">
+            <Border Background="#FFFFFF" Padding="12">
+                <TextBlock Text="Card 1" />
+            </Border>
+            <Border Background="#FFFFFF" Padding="12">
+                <TextBlock Text="Card 2" />
+            </Border>
+            <Border Background="#FFFFFF" Padding="12">
+                <TextBlock Text="Card 3" />
+            </Border>
+            <Border Background="#FFFFFF" Padding="12">
+                <TextBlock Text="Card 4" />
+            </Border>
+        </UniformGrid>
+    </Grid>
+</UserControl>

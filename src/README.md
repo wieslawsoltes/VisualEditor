@@ -1,0 +1,3 @@
+# src
+
+Contains all solution projects, including host applications (e.g., `VisualEditor.Desktop`) and reusable libraries (`VisualEditor.Core`, `VisualEditor.DocumentModel`, `VisualEditor.ComponentCatalog`, `VisualEditor.PropertyGrid`, `VisualEditor.BindingDesigner`, `VisualEditor.MvvmScaffolding`, `VisualEditor.ResourceManager`, `VisualEditor.ResponsiveLayout`, `VisualEditor.TemplateGallery`, `VisualEditor.AnimationTimeline`, `VisualEditor.TestingHarness`, `VisualEditor.Collaboration`, `VisualEditor.XamlEditing`, `VisualEditor.DesignSurface`, `VisualEditor.PreviewHost`). Shared infrastructure lives alongside hosts to simplify references and packaging.
